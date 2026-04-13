@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三体运动 3D 模拟</title>
+
+  <!-- Three.js + lil-gui ES 模块映射 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/",
+      "lil-gui": "https://cdn.jsdelivr.net/npm/lil-gui@0.21/+esm"
+    }
+  }
+  </script>
+
+  <style>
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e0e0e0;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* GUI 外层容器：只控制位置，不干预 lil-gui 内部布局 */
+    #gui-root {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+    }
+
+    /* 左下角信息提示 */
+    #hints {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.7;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* 标题水印 */
+    #title {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #title small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container">
+    <canvas id="gl-canvas"></canvas>
+  </div>
+
+  <div id="gui-root"></div>
+
+  <div id="title">
+    三体运动 3D 模拟
+    <small>Three-Body Problem · Velocity Verlet Integrator</small>
+  </div>
+
+  <div id="hints">
+    鼠标拖拽旋转 &nbsp;·&nbsp; 滚轮缩放 &nbsp;·&nbsp; 右键平移
+  </div>
+
+  <!-- 主程序（模块） -->
+  <script type="module" src="app.js?v=fix-gui-overlap-5"></script>
+</body>
+</html>
