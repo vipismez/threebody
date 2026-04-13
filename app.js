@@ -5,7 +5,7 @@ import GUI from 'lil-gui';
 import { step, calcAccelerations, totalEnergy, totalMomentum, PRESETS, PRESET_NAMES } from './physics.js';
 
 // ─── 常量 ────────────────────────────────────────────────────────────────────
-const MAX_TRAIL = 1200;           // 每条轨迹最大历史点数
+const MAX_TRAIL = 1200;           // 每条轨迹最大历史点数 
 const BODY_COLORS = [0xff6030, 0x40aaff, 0x50ee80];  // 橙 / 蓝 / 绿
 const BODY_NAMES  = ['天体 α', '天体 β', '天体 γ'];
 

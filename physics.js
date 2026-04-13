@@ -164,7 +164,7 @@ export const PRESETS = {
     return bodies;
   },
 
-  // Moth-I：Simó (2002) 数值周期解
+  // Moth-I：Simó (2002) 数值周期解 
   'Moth-I': (zPerturb) => {
     const bodies = [
       new Body(-1.0,   0,    0,  0.46444,  0.39606, 0, 1),

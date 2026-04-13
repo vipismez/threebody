@@ -1,6 +1,6 @@
 # server.py — 一键启动本地 HTTP 服务
 # 用法：python server.py
-# 说明：import map 需要 http:// 协议，不能直接双击 file:// 打开 index.html
+# 说明：import map 需要  http:// 协议，不能直接双击 file:// 打开 index.html
 
 import http.server
 import socketserver
